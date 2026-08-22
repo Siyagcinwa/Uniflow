@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UniFlow — Find your way through campus, faster</title>
+<meta name="description" content="UniFlow helps students prep the right documents, find the right office, and skip the physical queue.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ===================== HEADER ===================== -->
+<header class="site-header">
+  <div class="header-inner">
+    <a class="wordmark" href="#home" aria-label="UniFlow home">
+      <span class="wordmark-mark" aria-hidden="true">
+        <svg viewBox="0 0 28 28" width="28" height="28">
+          <path d="M4 14c3-6 7-6 10 0s7 6 10 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </span>
+      UniFlow
+    </a>
+
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav">
+      <span class="sr-only">Menu</span>
+      <svg viewBox="0 0 24 24" width="22" height="22"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+
+    <nav id="primaryNav" class="primary-nav" aria-label="Primary">
+      <a href="#home" data-route="home">Home</a>
+      <a href="#documents" data-route="documents">Document Checker</a>
+      <a href="#map" data-route="map">Campus Map</a>
+      <a href="#queue" data-route="queue">Queue</a>
+      <a href="#login" data-route="login" class="nav-auth-mobile">Log in</a>
+      <a href="#register" data-route="register" class="nav-auth-mobile">Register</a>
+    </nav>
+
+    <div class="queue-pill" id="headerQueuePill" hidden>
+      <span class="queue-pill-dot" aria-hidden="true"></span>
+      <span id="headerQueueText">Queue A-04 · 6th in line</span>
+    </div>
+
+    <div class="auth-area">
+      <div class="auth-links" id="authLinks">
+        <a class="auth-link" href="#login" data-route="login">Log in</a>
+        <a class="auth-link is-cta" href="#register" data-route="register">Register</a>
+      </div>
+      <div class="account-pill" id="accountPill">
+        <span class="account-avatar" id="accountAvatar">S</span>
+        <span class="account-name" id="accountName">Student</span>
+        <button type="button" id="logoutBtn">Log out</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ===================== HOME ===================== -->
+  <section class="view" id="view-home" data-view="home">
+
+    <section class="hero">
+      <div class="hero-line" aria-hidden="true">
+        <svg viewBox="0 0 1200 200" preserveAspectRatio="none">
+          <path id="flowPath" d="M-20,150 C150,150 200,40 400,40 C600,40 620,160 800,160 C980,160 1000,60 1220,60" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="1 14" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <div class="hero-copy">
+        <p class="eyebrow">University of Johannesburg &nbsp;·&nbsp; Student Services, Untangled</p>
+        <h1 class="hero-title">Know what to bring.<br>Know where to go.<br><span class="accent">Skip the line.</span></h1>
+        <p class="hero-sub">UniFlow replaces three queues — the document queue, the "which office?" queue, and the physical line — with one calm checklist, one map, and one ticket on your phone.</p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#documents">Check my documents</a>
+          <a class="btn btn-secondary" href="#queue">Join a queue</a>
+        </div>
+
+        <dl class="hero-stats">
+          <div><dt>Avg. wait removed</dt><dd>~40 min</dd></div>
+          <div><dt>Offices mapped</dt><dd>6</dd></div>
+          <div><dt>Services covered</dt><dd>5</dd></div>
+        </dl>
+      </div>
+
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1576495199011-eb94736d05d6?auto=format&fit=crop&w=1000&q=80" alt="Students walking together across a sunny university campus">
+        <div class="hero-visual-badge">
+          <span class="dot" aria-hidden="true"></span>
+          <div><strong>6 offices live</strong><span>on today's campus map</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature-grid" aria-label="Core features">
+      <a class="feature-card" href="#documents">
+        <div class="feature-card-img">
+          <img src="https://images.unsplash.com/photo-1758270705518-b61b40527e76?auto=format&fit=crop&w=700&q=80" alt="Students collaborating around a laptop">
+        </div>
+        <div class="feature-card-body">
+          <span class="feature-index">Step 1</span>
+          <h2>Document Checker</h2>
+          <p>Pick a service. Get the exact document list. Tick off what's ready before you leave home.</p>
+          <span class="feature-cta">Check my documents →</span>
+        </div>
+      </a>
+      <a class="feature-card" href="#map">
+        <div class="feature-card-img">
+          <img src="https://images.unsplash.com/photo-1576495199011-eb94736d05d6?auto=format&fit=crop&w=700&q=80" alt="Students walking near a university building">
+        </div>
+        <div class="feature-card-body">
+          <span class="feature-index">Step 2</span>
+          <h2>Campus Navigation</h2>
+          <p>An interactive map of every student support office, with hours, directions, and what each one handles.</p>
+          <span class="feature-cta">Find an office →</span>
+        </div>
+      </a>
+      <a class="feature-card" href="#queue">
+        <div class="feature-card-img">
+          <img src="https://images.unsplash.com/photo-1758270704689-2850704b7338?auto=format&fit=crop&w=700&q=80" alt="Two smiling students checking a phone together">
+        </div>
+        <div class="feature-card-body">
+          <span class="feature-index">Step 3</span>
+          <h2>Digital Queue</h2>
+          <p>Join the line from your phone. Watch your position drop. Get told when it's almost your turn.</p>
+          <span class="feature-cta">Join a queue →</span>
+        </div>
+      </a>
+    </section>
+
+    <section class="trust-strip">
+      <div class="trust-strip-copy">
+        <div>
+          <h3>Built to be used by everyone</h3>
+          <p>Plain language, strong keyboard and screen-reader support, and colour contrast that follows WCAG 2.1 AA — because a confusing app just creates a different queue.</p>
+        </div>
+        <div>
+          <h3>Your data, handled responsibly</h3>
+          <p>Document uploads stay on your device for this test build, queue tickets are anonymous, and every page is served over HTTPS.</p>
+        </div>
+      </div>
+      <div class="trust-strip-img">
+        <span class="trust-strip-badge">You've got this</span>
+        <img src="https://images.unsplash.com/photo-1775623606576-3e049f72b8e7?auto=format&fit=crop&w=800&q=80" alt="Graduates celebrating, tossing their caps in the air">
+      </div>
+    </section>
+
+  </section>
+
+  <!-- ===================== DOCUMENT CHECKER ===================== -->
+  <section class="view" id="view-documents" data-view="documents" hidden>
+    <header class="view-header">
+      <p class="eyebrow">Step 1 of 3</p>
+      <h1>Document Checker</h1>
+      <p class="view-sub">Choose what you're on campus for. We'll tell you exactly what to bring — nothing more, nothing less.</p>
+    </header>
+
+    <div class="service-picker" id="servicePicker" role="listbox" aria-label="Choose a service"></div>
+
+    <div class="checklist-panel" id="checklistPanel" hidden>
+      <div class="checklist-head">
+        <div>
+          <p class="eyebrow" id="checklistEyebrow">Registration</p>
+          <h2 id="checklistTitle">Documents you'll need</h2>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+          <span id="progressLabel">0 of 0 ready</span>
+        </div>
+      </div>
+
+      <ul class="checklist" id="checklistItems"></ul>
+
+      <div class="checklist-status" id="checklistStatus" role="status"></div>
+    </div>
+  </section>
+
+  <!-- ===================== CAMPUS MAP ===================== -->
+  <section class="view" id="view-map" data-view="map" hidden>
+    <header class="view-header">
+      <p class="eyebrow">Step 2 of 3</p>
+      <h1>Campus Navigation</h1>
+      <p class="view-sub">Tap an office to see what it handles, its hours, and how to get there. Every pin below is also listed as text.</p>
+    </header>
+
+    <div class="map-layout">
+      <div class="map-canvas-wrap">
+        <svg id="campusMap" class="map-canvas" viewBox="0 0 640 480" role="img" aria-label="Interactive map of student support offices on campus"></svg>
+      </div>
+
+      <div class="map-detail" id="mapDetail">
+        <p class="map-detail-empty">Select an office on the map or from the list to see details here.</p>
+      </div>
+    </div>
+
+    <h2 class="visually-hidden" id="officeListHeading">All offices</h2>
+    <ul class="office-list" id="officeList" aria-labelledby="officeListHeading"></ul>
+  </section>
+
+  <!-- ===================== QUEUE ===================== -->
+  <section class="view" id="view-queue" data-view="queue" hidden>
+    <header class="view-header">
+      <p class="eyebrow">Step 3 of 3</p>
+      <h1>Digital Queue</h1>
+      <p class="view-sub">Join from wherever you are. We'll hold your place and tell you when it's nearly your turn.</p>
+    </header>
+
+    <div id="queueJoinPanel" class="queue-join">
+      <label class="field-label" for="queueServiceSelect">What do you need help with?</label>
+      <select id="queueServiceSelect" class="select"></select>
+      <button class="btn btn-primary" id="joinQueueBtn">Join this queue</button>
+      <p class="queue-hint">You can close the app — your ticket is saved on this device until you're served or you leave the queue.</p>
+    </div>
+
+    <div class="queue-photo">
+      <img src="https://images.unsplash.com/photo-1758270704689-2850704b7338?auto=format&fit=crop&w=520&q=80" alt="Two students smiling while checking their phones">
+    </div>
+
+    <div id="queueTicketPanel" class="queue-ticket" hidden>
+      <div class="ticket-card">
+        <div class="ticket-top">
+          <span class="ticket-label">Your ticket</span>
+          <span class="ticket-office" id="ticketOffice">Financial Aid</span>
+        </div>
+        <div class="ticket-number" id="ticketNumber">A-04</div>
+        <div class="ticket-stats">
+          <div><span id="ticketPosition">6</span><small>people ahead</small></div>
+          <div><span id="ticketWait">18 min</span><small>estimated wait</small></div>
+        </div>
+        <div class="ticket-banner" id="ticketBanner" role="status"></div>
+      </div>
+      <button class="btn btn-ghost" id="leaveQueueBtn">Leave this queue</button>
+    </div>
+  </section>
+
+  <!-- ===================== LOGIN ===================== -->
+  <section class="view" id="view-login" data-view="login" hidden>
+    <div class="auth-layout">
+      <div class="auth-card">
+        <p class="eyebrow">Welcome back</p>
+        <h1 tabindex="-1">Log in to UniFlow</h1>
+        <p class="auth-sub">Pick up your checklist, map, and queue ticket right where you left off.</p>
+
+        <div class="form-error" id="loginError" role="alert"></div>
+        <div class="form-success" id="loginSuccess" role="status"></div>
+
+        <form class="auth-form" id="loginForm" novalidate>
+          <div class="form-field">
+            <label for="loginEmail">Student email or number</label>
+            <input type="text" id="loginEmail" name="loginEmail" autocomplete="username" placeholder="you@student.uj.ac.za" required>
+          </div>
+          <div class="form-field">
+            <label for="loginPassword">Password</label>
+            <input type="password" id="loginPassword" name="loginPassword" autocomplete="current-password" placeholder="••••••••" required>
+          </div>
+          <button class="btn btn-primary btn-block" type="submit">Log in</button>
+        </form>
+
+        <p class="auth-switch">New to UniFlow? <a href="#register">Create an account</a></p>
+      </div>
+
+      <div class="auth-visual">
+        <img src="https://images.unsplash.com/photo-1758270705518-b61b40527e76?auto=format&fit=crop&w=800&q=80" alt="Diverse group of students collaborating around a laptop">
+        <div class="auth-visual-copy">
+          <p>"UniFlow told me exactly which two documents I was missing before I even left home."</p>
+          <span>— Third-year student, Faculty of Engineering</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== REGISTER ===================== -->
+  <section class="view" id="view-register" data-view="register" hidden>
+    <div class="auth-layout">
+      <div class="auth-visual">
+        <img src="https://images.unsplash.com/photo-1775623606576-3e049f72b8e7?auto=format&fit=crop&w=800&q=80" alt="Graduates celebrating and tossing their caps in the air">
+        <div class="auth-visual-copy">
+          <p>Join thousands of students who skip the queue.</p>
+          <span>Free to register — takes under a minute.</span>
+        </div>
+      </div>
+
+      <div class="auth-card">
+        <p class="eyebrow">Create your account</p>
+        <h1 tabindex="-1">Register for UniFlow</h1>
+        <p class="auth-sub">One account gets you the document checklist, the campus map, and the digital queue.</p>
+
+        <div class="form-error" id="registerError" role="alert"></div>
+        <div class="form-success" id="registerSuccess" role="status"></div>
+
+        <form class="auth-form" id="registerForm" novalidate>
+          <div class="form-field">
+            <label for="registerName">Full name</label>
+            <input type="text" id="registerName" name="registerName" autocomplete="name" placeholder="Thandiwe Nkosi" required>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="registerStudentNo">Student number</label>
+              <input type="text" id="registerStudentNo" name="registerStudentNo" placeholder="220123456" required>
+            </div>
+            <div class="form-field">
+              <label for="registerEmail">Student email</label>
+              <input type="email" id="registerEmail" name="registerEmail" autocomplete="email" placeholder="you@student.uj.ac.za" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="registerPassword">Password</label>
+              <input type="password" id="registerPassword" name="registerPassword" autocomplete="new-password" placeholder="At least 8 characters" required minlength="8">
+            </div>
+            <div class="form-field">
+              <label for="registerConfirm">Confirm password</label>
+              <input type="password" id="registerConfirm" name="registerConfirm" autocomplete="new-password" placeholder="Re-enter password" required minlength="8">
+            </div>
+          </div>
+          <p class="form-hint">This demo build stores your account on this device only — nothing is sent to a server.</p>
+          <button class="btn btn-primary btn-block" type="submit">Create account</button>
+        </form>
+
+        <p class="auth-switch">Already registered? <a href="#login">Log in</a></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <p class="wordmark small"><span class="wordmark-mark" aria-hidden="true"><svg viewBox="0 0 28 28" width="20" height="20"><path d="M4 14c3-6 7-6 10 0s7 6 10 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span>UniFlow</p>
+      <p>A DevSoc Hackathon build for UJ students and staff. Prototype — not an official university system.</p>
+    </div>
+    <div>
+      <h4>On this page</h4>
+      <a href="#documents">Document Checker</a>
+      <a href="#map">Campus Map</a>
+      <a href="#queue">Digital Queue</a>
+      <a href="#login">Log in</a>
+      <a href="#register">Register</a>
+    </div>
+    <div>
+      <h4>Access &amp; safety</h4>
+      <p>Designed to WCAG 2.1 AA. No document leaves your device in this build. Served over HTTPS when deployed.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
