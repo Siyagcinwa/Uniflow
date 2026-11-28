@@ -1,92 +1,173 @@
-# UniFlow — full stack
+# UniFlow – Full-Stack Application
 
-Your original `uniflow/` folder was a static frontend only (everything lived
-in `localStorage`). This adds a real Node/Express backend and wires the
-existing frontend up to it — same UI, same three tools, but now:
+## Project Overview
 
-- **Accounts** are real: passwords are hashed (bcrypt) and sessions use JWTs, not a plaintext object in `localStorage`.
-- **Document Checker** progress and uploaded files are saved server-side (per account, or per anonymous device if not logged in), not just remembered in the browser.
-- **Digital Queue** is a real, shared, server-authoritative queue per service — your position is genuinely "how many people are ahead of you" across everyone hitting the backend, pushed to you live over Socket.IO (with a polling fallback).
-- The backend also **serves the frontend** itself, so the whole app deploys as a single service = one live URL.
+UniFlow is a student-focused platform designed to make accessing university services easier and more convenient. Our team developed this full-stack version by extending the original static frontend with a Node.js and Express backend.
 
-## Project structure
+The application maintains the original user interface and its three main tools while introducing server-side functionality to improve data management, account security, and queue management.
 
-```
+The main improvements include:
+
+- **User Authentication:** We implemented account registration and login using bcrypt for password hashing and JWTs for session authentication instead of storing user credentials in plain text in `localStorage`.
+- **Document Checker:** Students can track their document submission progress and upload supporting documents. This information is stored on the server and linked to their accounts or anonymous device IDs.
+- **Digital Queue:** We implemented a shared, server-managed queue for each university service. Students can join a queue, view their actual position, and receive live updates through Socket.IO, with polling as a fallback.
+- **Single-Service Deployment:** We configured Express to serve both the frontend and backend, allowing the entire application to run from a single deployment and URL.
+
+## Project Structure
+
+```text
 uniflow-fullstack/
-├── server.js              Express + Socket.IO entry point, serves /api/* and public/
+├── server.js                 Express + Socket.IO entry point
 ├── package.json
 ├── .env.example
 ├── src/
-│   ├── db.js               tiny JSON-file datastore (no native deps, zero-config)
-│   ├── data/servicesData.js   the SERVICES + OFFICES data (now backend-owned)
-│   ├── middleware/identify.js  resolves each request to a user (JWT) or anon device
+│   ├── db.js                 JSON-file datastore
+│   ├── data/
+│   │   └── servicesData.js   Services and offices data
+│   ├── middleware/
+│   │   └── identify.js       User and device identification
 │   └── routes/
-│       ├── auth.js         POST /api/auth/register, /login, GET /me
-│       ├── catalog.js      GET /api/services, /api/offices
-│       ├── checklist.js    GET/PUT/DELETE checklist state, POST .../upload
-│       └── queue.js        POST /api/queue/join, GET /:id, POST /:id/leave, /call-next/:serviceId
-├── public/                 your original frontend (index.html, style.css, app.js), lightly modified to call the API
-├── data/                   db.json is created here at runtime (gitignored)
-└── uploads/                uploaded documents are stored here at runtime (gitignored)
+│       ├── auth.js           Authentication endpoints
+│       ├── catalog.js        Services and offices endpoints
+│       ├── checklist.js      Document checker endpoints
+│       └── queue.js          Digital queue endpoints
+├── public/
+│   ├── index.html
+│   ├── style.css
+│   └── app.js
+├── data/                     Runtime database storage
+└── uploads/                  Uploaded document storage
 ```
 
-## Run it locally
+## Running the Application Locally
+
+To run UniFlow on a local machine, follow these steps:
+
+**1. Install the dependencies**
 
 ```bash
 npm install
-cp .env.example .env       # edit JWT_SECRET if you want
+```
+
+**2. Configure the environment variables**
+
+Copy the example environment file:
+
+```bash
+cp .env.example .env
+```
+
+Update `JWT_SECRET` in the `.env` file with a long, random secret string.
+
+**3. Start the application**
+
+```bash
 npm start
 ```
 
-Open **http://localhost:3000** — that's it, frontend and backend on one URL.
+**4. Open the application**
 
-## Get a live HTTPS link for judging (fastest: Render)
+Navigate to:
 
-1. Push this whole `uniflow-fullstack/` folder to a **public GitHub repo**.
-2. Go to [render.com](https://render.com) → sign up free (no card needed) → **New +** → **Web Service** → connect your repo.
-3. Settings:
-   - **Build Command:** `npm install`
-   - **Start Command:** `npm start`
-   - **Instance type:** Free
-4. Add an environment variable: `JWT_SECRET` = any long random string.
-5. Click **Create Web Service**. In a minute or two you get a URL like `https://uniflow-xyz.onrender.com` — that's your live link, frontend + backend both working.
+http://localhost:3000
 
-**Notes for the free tier:** it spins down after inactivity and takes ~30–60s to wake back up on the first request — hit it a couple minutes before judging starts. The JSON "database" (`data/db.json`) and any uploaded files live on the instance's local disk, which is wiped on redeploy/restart on the free tier — that's fine for a hackathon demo, but mention it if asked, and consider Render's free Postgres or a persistent disk if you need data to survive restarts.
+The frontend and backend are both accessible through this address.
 
-**Alternatives**, same idea (`npm install` / `npm start`, add `JWT_SECRET`): [Railway](https://railway.app), [Fly.io](https://fly.io), [Cyclic](https://cyclic.sh).
+## Deployment
 
-## API reference
+We designed the application to support deployment as a single web service. For our deployment setup, we can use [Render](https://render.com/).
 
-All endpoints are under `/api`. Every request needs *either* an `Authorization: Bearer <token>` header (once logged in) *or* an `X-Device-Id: <id>` header (the frontend generates and stores one automatically for anonymous use) — this is how the Document Checker and Queue work without forcing a login, same as the original brief.
+The deployment process is as follows:
 
-| Method | Path | Body | Notes |
-|---|---|---|---|
-| POST | `/api/auth/register` | `{name, studentNo, email, password}` | returns `{token, user}` |
-| POST | `/api/auth/login` | `{identifier, password}` | `identifier` = email or student number |
-| GET  | `/api/auth/me` | — | validates the current token |
-| GET  | `/api/services` | — | the 5 services + their document lists |
-| GET  | `/api/offices` | — | the 6 campus offices |
-| GET  | `/api/checklist` | — | current owner's saved checklist state |
-| PUT  | `/api/checklist/:serviceId/:docId` | `{ready: bool}` | ticking/unticking clears any attached file |
-| POST | `/api/checklist/:serviceId/:docId/upload` | multipart, field `file` | ≤10MB, pdf/jpg/jpeg/png/doc/docx |
-| DELETE | `/api/checklist/:serviceId/:docId` | — | removes the file, resets to not-ready |
-| POST | `/api/queue/join` | `{serviceId}` | joins (or returns your existing) ticket |
-| GET  | `/api/queue/:ticketId` | — | current position/status |
-| POST | `/api/queue/:ticketId/leave` | — | cancels the ticket |
-| POST | `/api/queue/call-next/:serviceId` | — | "staff" action: serves the front of that queue |
+1. Push the complete `uniflow-fullstack/` project folder to a public GitHub repository.
+2. Create an account on Render.
+3. Select **New +** and choose **Web Service**.
+4. Connect the GitHub repository containing the project.
+5. Configure the deployment settings:
 
-Socket.IO: connect to the same origin, `emit("subscribe", serviceId)` to join a room, listen for `queue:update` → `{serviceId, waiting: [{ticketId, number, position}, ...]}`.
+| Setting | Value |
+|---|---|
+| Build Command | `npm install` |
+| Start Command | `npm start` |
+| Instance Type | Free |
 
-## What changed in the frontend
+6. Add an environment variable:
 
-Only `public/app.js` (and one `<script>` tag in `index.html` for the Socket.IO client) — same markup, same styles, same UX. The parts that used to only touch `localStorage` now also call the API:
+```text
+JWT_SECRET=your_long_random_secret
+```
 
-- Login/Register/Logout call `/api/auth/*` and store a JWT.
-- Checklist checkbox toggles → `PUT /api/checklist/...`; file picker → `POST .../upload`; remove → `DELETE`. Local `localStorage` is still kept as a fallback so the UI doesn't break if the backend is briefly unreachable.
-- Queue join/leave call `/api/queue/*`; position updates arrive live via Socket.IO with a 5s polling fallback, replacing the old `setInterval` fake countdown.
+7. Create the web service and wait for deployment to complete.
 
-## Extending further
+Once deployed, Render provides an HTTPS URL through which users can access both the frontend and backend.
 
-- Swap `src/db.js` for Postgres/Mongo if you need data to survive redeploys — every other file only calls `db.read()` / `db.write()`, so that's the one file to change.
-- Add a real "staff" view that calls `POST /api/queue/call-next/:serviceId` on a button click instead of relying on the automatic pacer in `server.js`.
-- Gate features behind login by adding `requireAuth` (already in `src/middleware/identify.js`) to a route.
+### Deployment Considerations
+
+The free hosting tier may spin down after periods of inactivity. This means the first request after inactivity can take approximately 30–60 seconds to load.
+
+Our current JSON-file datastore and uploaded documents are stored on the instance's local filesystem. Data may not persist across restarts or redeployments depending on the hosting configuration. For a production deployment, we would recommend using PostgreSQL and persistent file storage.
+
+Other possible hosting platforms include [Railway](https://railway.app/) and [Fly.io](https://fly.io/).
+
+## API Reference
+
+All backend endpoints are available under `/api`.
+
+Requests must include either an authenticated JWT token or an anonymous device ID. This allows students to use the Document Checker and Digital Queue without necessarily creating an account.
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/auth/register` | Registers a new student account |
+| POST | `/api/auth/login` | Authenticates an existing user |
+| GET | `/api/auth/me` | Validates the current authentication token |
+| GET | `/api/services` | Retrieves the available university services |
+| GET | `/api/offices` | Retrieves the campus office information |
+| GET | `/api/checklist` | Retrieves the user's saved checklist |
+| PUT | `/api/checklist/:serviceId/:docId` | Updates document readiness |
+| POST | `/api/checklist/:serviceId/:docId/upload` | Uploads a supporting document |
+| DELETE | `/api/checklist/:serviceId/:docId` | Removes an uploaded document |
+| POST | `/api/queue/join` | Joins a service queue |
+| GET | `/api/queue/:ticketId` | Retrieves queue position and status |
+| POST | `/api/queue/:ticketId/leave` | Cancels a queue ticket |
+| POST | `/api/queue/call-next/:serviceId` | Calls the next student in a queue |
+
+### Socket.IO Events
+
+We integrated Socket.IO to support real-time queue updates.
+
+The client connects to the same server and subscribes to a particular service using:
+
+```javascript
+socket.emit("subscribe", serviceId);
+```
+
+The server broadcasts `queue:update` events containing the updated waiting list, including ticket numbers and student positions.
+
+## Frontend and Backend Integration
+
+We kept the original frontend design and focused our changes mainly on integrating it with the new backend.
+
+The main frontend changes were made in `public/app.js`, alongside the addition of the Socket.IO client script in `index.html`.
+
+The integration includes:
+
+- **Authentication:** Login, registration, and logout now communicate with the backend authentication routes.
+- **Document Checker:** Checklist updates and document uploads are sent to the backend and associated with the relevant user or device.
+- **Digital Queue:** Queue joining and cancellation are handled by the backend. Students receive real-time position updates through Socket.IO, with a five-second polling fallback.
+- **Local Storage Fallback:** We retained local storage as a fallback to help maintain frontend functionality when the backend is temporarily unavailable.
+
+## Future Improvements
+
+Although the current version provides the core full-stack functionality, there are several areas we would like to improve:
+
+1. **Database Migration:** Replace the JSON-file datastore with PostgreSQL or MongoDB to improve data persistence, scalability, and reliability.
+2. **Staff Dashboard:** Develop a dedicated staff interface that allows university employees to call the next student in a service queue.
+3. **Authentication Controls:** Introduce additional access restrictions for features that should only be available to authenticated users.
+4. **Persistent File Storage:** Integrate a dedicated file storage solution so uploaded documents remain available across deployments and server restarts.
+5. **Further Testing:** Expand application testing to cover authentication, document uploads, queue management, and concurrent users.
+
+## Conclusion
+
+Through this project, our team developed UniFlow from a static frontend into a full-stack application. We integrated user authentication, server-side document management, and real-time digital queue functionality while maintaining the original interface and overall user experience.
+
+The project demonstrates how frontend technologies can be integrated with backend services to develop a more functional and practical solution to everyday university service challenges.
